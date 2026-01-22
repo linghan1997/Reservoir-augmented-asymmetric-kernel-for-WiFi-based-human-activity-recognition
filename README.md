@@ -1,6 +1,6 @@
 # Reservoir-based Asymmetric Kernel Ridge Regression (RA-KRR)
 
-A minimal, research-oriented reference implementation for **reservoir-based representations** + **(asymmetric) kernel ridge regression**, demonstrated on the **ARIL** dataset.
+A minimal implementation for **reservoir-based representations** + **(asymmetric) kernel ridge regression**, demonstrated on the **ARIL** dataset.
 
 ---
 
