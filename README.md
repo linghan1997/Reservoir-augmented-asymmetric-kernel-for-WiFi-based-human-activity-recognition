@@ -1,8 +1,10 @@
 # Reservoir-based Asymmetric Kernel Ridge Regression (RA-KRR)
 
+A minimal, research-oriented reference implementation for **reservoir-based representations** + **(asymmetric) kernel ridge regression**, demonstrated on the **ARIL** dataset.
+
 ---
 
-## 1. 目录结构
+## 1. Project Layout
 
 ```
   main.py
@@ -15,9 +17,9 @@
 
 ---
 
-## 2. 安装
+## 2. Installation
 
-建议 Python >= 3.9。
+Recommended: Python >= 3.9.
 
 ```bash
 pip install -r requirements.txt
@@ -25,22 +27,22 @@ pip install -r requirements.txt
 
 ---
 
-## 3. 数据准备（ARIL 示例）
+## 3. Data Preparation (ARIL Example)
 
-请保证 `--aril-root` 目录下存在以下文件（路径命名与原实验脚本一致）：
+Make sure your `--aril-root` directory contains the following files (same naming as the original experimental scripts):
 
-- `train_data_split_amp.mat`（key: `train_data`）
-- `test_data_split_amp.mat`（key: `test_data`）
+- `train_data_split_amp.mat` (key: `train_data`)
+- `test_data_split_amp.mat` (key: `test_data`)
 - `aril_Y_train.npy`
 - `aril_Y_test.npy`
 
-并且 `train_data/test_data` 的形状为 **(N, C, T)**（项目会自动转成 (N, T, C)）。
+The expected shape of `train_data/test_data` is **(N, C, T)**, and this project will automatically convert it to **(N, T, C)**.
 
 ---
 
-## 4. 一键运行（ARIL）
+## 4. Quick Start (ARIL)
 
-### 4.1 使用 Reservoir 表征 + Asy-KRR（推荐，对应论文核心）
+### 4.1 Reservoir representation + Asy-KRR (recommended; paper core)
 
 ```bash
 python main.py \
@@ -58,7 +60,7 @@ python main.py \
   --seed 46
 ```
 
-### 4.2 不用 Reservoir，直接 raw flatten + Asy-KRR（baseline）
+### 4.2 No reservoir; raw flatten + Asy-KRR (baseline)
 
 ```bash
 python main.py --aril-root ../aril --features raw --clf asykrr
